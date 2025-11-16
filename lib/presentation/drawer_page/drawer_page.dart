@@ -112,7 +112,7 @@ class DrawerPage extends StatelessWidget {
               ),
 
               ShadButton.ghost(
-                leading: Icon(AppIcons.aboutUsIcon),
+                leading: Icon(AppIcons.aboutAppIcon),
                 child: Text('About App'),
                 onPressed: () {
                   context.push('/about_app');
