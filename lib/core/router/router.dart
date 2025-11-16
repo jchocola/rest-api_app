@@ -1,3 +1,4 @@
+import 'package:api_client/presentation/about_app_page/about_app_page.dart';
 import 'package:api_client/presentation/faq_page/faq_page.dart';
 import 'package:api_client/presentation/home_page/home_page.dart';
 import 'package:api_client/presentation/key_page/key_page.dart';
@@ -15,6 +16,8 @@ final router = GoRouter(
 
     GoRoute(path: '/faq' , builder: (context,state)=> const FAQPage()),
 
-    GoRoute(path: '/response_info', builder: (context,state)=> const ResponseInfoPage())
+    GoRoute(path: '/response_info', builder: (context,state)=> const ResponseInfoPage()),
+
+    GoRoute(path: '/about_app', builder: (context,state)=> const AboutAppPage())
   ],
 );

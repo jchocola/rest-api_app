@@ -37,7 +37,7 @@ class DrawerPage extends StatelessWidget {
     }
   }
 
-   Future<void> _privacyPolicyTapped() async {
+  Future<void> _privacyPolicyTapped() async {
     final _url =
         'https://www.freeprivacypolicy.com/live/dabf278f-55e1-4341-a916-87c5a526b162';
     if (!await launchUrl(Uri.parse(_url))) {
@@ -108,6 +108,14 @@ class DrawerPage extends StatelessWidget {
                     context: context,
                     builder: (context) => FeedbackPage(),
                   );
+                },
+              ),
+
+              ShadButton.ghost(
+                leading: Icon(AppIcons.aboutUsIcon),
+                child: Text('About App'),
+                onPressed: () {
+                  context.push('/about_app');
                 },
               ),
 
