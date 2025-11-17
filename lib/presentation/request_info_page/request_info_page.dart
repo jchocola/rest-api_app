@@ -1,4 +1,9 @@
-import 'package:api_client/bloc/home_bloc.dart' show HomeBloc, HomeBlocState, HomeBlocState_Loaded, HomeBlocEvent_ChangeTabIndex;
+import 'package:api_client/bloc/home_bloc.dart'
+    show
+        HomeBloc,
+        HomeBlocState,
+        HomeBlocState_Loaded,
+        HomeBlocEvent_ChangeTabIndex;
 import 'package:api_client/bloc/request_page_bloc.dart';
 import 'package:api_client/bloc/response_page_bloc.dart';
 import 'package:api_client/core/constant/app_constant.dart';
@@ -21,7 +26,13 @@ class RequestInfoPage extends StatelessWidget {
   }
 
   Widget _buildBody(context) {
-    return Column(children: [_buildRequestBody(),_buildTabs(context)]);
+    return Column(
+      children: [
+        _buildRequestBody(),
+        _buildTabs(context),
+        _buildContent(context),
+      ],
+    );
   }
 
   Widget _buildRequestBody() {
@@ -43,9 +54,7 @@ class RequestInfoPage extends StatelessWidget {
                 flex: 3,
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  child: SelectableText(
-                    state.currentRequestModel.url ?? '',
-                  ),
+                  child: SelectableText(state.currentRequestModel.url ?? ''),
                 ),
               ),
             ],
@@ -90,6 +99,101 @@ class RequestInfoPage extends StatelessWidget {
               ),
             ],
           );
+        } else {
+          return CircularProgressIndicator();
+        }
+      },
+    );
+  }
+
+  Widget _buildContent(context) {
+    return BlocBuilder<HomeBloc, HomeBlocState>(
+      builder: (context, state) {
+        if (state is HomeBlocState_Loaded) {
+          switch (state.tabIndex) {
+            case AppConstant.tab_query:
+              return _buildQueryWidget(context);
+            case AppConstant.tab_headers:
+              return _buildHeadersWidget(context);
+            case AppConstant.tab_body:
+              return _buildBodyWidget(context);
+
+            default:
+              return Text('None');
+          }
+        } else {
+          return CircularProgressIndicator();
+        }
+      },
+    );
+  }
+
+  Widget _buildQueryWidget(context) {
+    return BlocBuilder<RequestPageBloc, RequestPageBlocState>(
+      builder: (context, state) {
+        if (state is RequestPageBlocState_loaded) {
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Column(
+                children: [
+                  for (var key
+                      in state.currentRequestModel.queryParameters.keys)
+                    SelectableText(key),
+                ],
+              ),
+
+              Column(
+                children: [
+                  for (var value
+                      in state.currentRequestModel.queryParameters.values)
+                    SelectableText(value),
+                ],
+              ),
+            ],
+          );
+
+          //return Text(state.currentRequestModel.queryParameters.toString());
+        } else {
+          return CircularProgressIndicator();
+        }
+      },
+    );
+  }
+
+  Widget _buildHeadersWidget(context) {
+    return BlocBuilder<RequestPageBloc, RequestPageBlocState>(
+      builder: (context, state) {
+        if (state is RequestPageBlocState_loaded) {
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Column(
+                children: [
+                  for (var key in state.currentRequestModel.headers.keys) Text(key),
+                ],
+              ),
+
+               Column(
+                children: [
+                  for (var value in state.currentRequestModel.headers.values) Text(value),
+                ],
+              ),
+            ],
+          );
+          // return SelectableText(state.currentRequestModel.headers.toString());
+        } else {
+          return CircularProgressIndicator();
+        }
+      },
+    );
+  }
+
+  Widget _buildBodyWidget(context) {
+    return BlocBuilder<RequestPageBloc, RequestPageBlocState>(
+      builder: (context, state) {
+        if (state is RequestPageBlocState_loaded) {
+          return SelectableText(state.currentRequestModel.body.toString());
         } else {
           return CircularProgressIndicator();
         }

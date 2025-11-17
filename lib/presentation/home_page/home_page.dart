@@ -317,6 +317,9 @@ class _HomePageState extends State<HomePage> {
                                         homeBlocState.endpoint +
                                         homeBlocState.endpointMethod,
                                     createdAt: DateTime.now(),
+                                    body: homeBlocState.bodyContent,
+                                    queryParameters: parameterListFormatter(paramsList: homeBlocState.queryParameters),
+                                    headers: parameterListFormatter(paramsList: homeBlocState.headerParameters),
                                   );
 
                                   ///
