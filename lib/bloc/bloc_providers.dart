@@ -5,6 +5,7 @@ import 'package:api_client/bloc/response_page_bloc.dart';
 import 'package:api_client/bloc/history_bloc.dart';
 import 'package:api_client/core/di/di.dart';
 import 'package:api_client/data/repository/http_service_repository.dart';
+import 'package:api_client/data/repository/local_storage_repository_req.dart';
 import 'package:api_client/data/repository/local_storage_repository_res.dart';
 import 'package:api_client/data/repository/secure_storage_repository.dart';
 
@@ -18,7 +19,8 @@ getProviders(BuildContext context) {
   return [
     BlocProvider(
       create: (context) => HistoryBloc(
-        responsesLocalStorageRepo: getIt.get<LocalStorageRepositoryRes>(),
+        responsesLocalStorageRepo_Req: getIt.get<LocalStorageRepositoryReq>(),
+        responsesLocalStorageRepo_Res: getIt.get<LocalStorageRepositoryRes>(),
       )..add(HistoryBlocEvent_init()),
     ),
 

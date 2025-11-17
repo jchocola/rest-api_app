@@ -41,7 +41,7 @@ class HistoryResponseCard extends StatelessWidget {
           SlidableAction(
             onPressed: (context) {
               context.read<HistoryBloc>().add(
-                ResponsesBlocEvent_delete_response(response: responseModel),
+                HistoryBlocEvent_delete_response(response: responseModel),
               );
             },
             //backgroundColor: Color(0xFF0392CF),

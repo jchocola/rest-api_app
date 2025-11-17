@@ -278,6 +278,9 @@ class _HomePageState extends State<HomePage> {
                           action: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
+                              ///
+                              /// SAVE RESPONSE BUTTON
+                              ///
                               ShadButton.secondary(
                                 onPressed: () =>
                                     context.read<HistoryBloc>().add(
@@ -297,7 +300,36 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 child: Text('Save response'),
                               ),
+
+                              ///
+                              /// SAVE REQUEST BUTTON
+                              ///
                               ShadButton.secondary(
+                                onPressed: () {
+                                  ///
+                                  /// generate request model for passing to event
+                                  ///
+
+                                  final RequestModel request = RequestModel(
+                                    id: Uuid().v4().substring(0, 8),
+                                    httpMethod: homeBlocState.currentMethod,
+                                    url:
+                                        homeBlocState.endpoint +
+                                        homeBlocState.endpointMethod,
+                                    createdAt: DateTime.now(),
+                                  );
+
+                                  ///
+                                  /// make save request event
+                                  ///
+                                  context.read<HistoryBloc>().add(
+                                    HistoryBlocEvent_save_request(
+                                      requestModel: request,
+                                    ),
+                                  );
+
+                                  
+                                },
                                 padding: EdgeInsets.all(
                                   AppConstant.appPadding / 2,
                                 ),

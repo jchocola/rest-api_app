@@ -89,11 +89,26 @@ class _HistoryPageState extends State<HistoryPage> {
   }
 
   Widget buildRequests(context) {
-    return SlidableAutoCloseBehavior(
-      child: Column(
-        spacing: AppConstant.appPadding,
-        children: List.generate(5, (index) => HistoryRequestCard()),
-      ),
+    return BlocBuilder<HistoryBloc, HistoryBlocState>(
+      builder: (context, state) {
+        if (state is HistoryBlocState_loaded) {
+          if (state.requests.isEmpty) {
+            return EmptyWidget();
+          } else {
+            return SlidableAutoCloseBehavior(
+              child: Column(
+                spacing: AppConstant.appPadding,
+                children: List.generate(
+                  state.requests.length,
+                  (index) => HistoryRequestCard(requestModel: state.requests[index],),
+                ),
+              ),
+            );
+          }
+        } else {
+          return CircularProgressIndicator();
+        }
+      },
     );
   }
 

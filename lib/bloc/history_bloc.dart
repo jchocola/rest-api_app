@@ -1,10 +1,12 @@
-// ignore_for_file: camel_case_types
+// ignore_for_file: camel_case_types, non_constant_identifier_names
 
 import 'package:api_client/core/enum/http_method.dart';
 import 'package:api_client/core/utils/parameter_list_formatter.dart';
 import 'package:api_client/core/utils/response_size_calculator.dart';
 import 'package:api_client/data/model/parameter_model.dart';
+import 'package:api_client/data/model/request_model.dart';
 import 'package:api_client/data/model/response_model.dart';
+import 'package:api_client/data/repository/local_storage_repository_req.dart';
 import 'package:api_client/data/repository/local_storage_repository_res.dart';
 import 'package:api_client/main.dart';
 import 'package:dio/dio.dart';
@@ -35,10 +37,22 @@ class HistoryBlocEvent_save_response extends HistoryBlocEvent {
   });
 }
 
-class ResponsesBlocEvent_delete_response extends HistoryBlocEvent {
+class HistoryBlocEvent_delete_response extends HistoryBlocEvent {
   final ResponseModel response;
 
-  ResponsesBlocEvent_delete_response({required this.response});
+  HistoryBlocEvent_delete_response({required this.response});
+}
+
+class HistoryBlocEvent_save_request extends HistoryBlocEvent {
+  final RequestModel requestModel;
+
+  HistoryBlocEvent_save_request({required this.requestModel});
+}
+
+class HistoryBlocEvent_delete_request extends HistoryBlocEvent {
+  final RequestModel requestModel;
+
+  HistoryBlocEvent_delete_request({required this.requestModel});
 }
 
 ///
@@ -53,8 +67,8 @@ class HistoryBlocState_loading extends HistoryBlocState {}
 
 class HistoryBlocState_loaded extends HistoryBlocState {
   final List<ResponseModel> responses;
-
-  HistoryBlocState_loaded({required this.responses});
+  final List<RequestModel> requests;
+  HistoryBlocState_loaded({required this.responses, required this.requests});
 }
 
 class HistoryBlocState_error extends HistoryBlocState {}
@@ -64,16 +78,24 @@ class HistoryBlocState_error extends HistoryBlocState {}
 ///
 
 class HistoryBloc extends Bloc<HistoryBlocEvent, HistoryBlocState> {
-  final LocalStorageRepositoryRes responsesLocalStorageRepo;
-  HistoryBloc({required this.responsesLocalStorageRepo})
-    : super(HistoryBlocState_initial()) {
+  final LocalStorageRepositoryRes responsesLocalStorageRepo_Res;
+  final LocalStorageRepositoryReq responsesLocalStorageRepo_Req;
+
+  HistoryBloc({
+    required this.responsesLocalStorageRepo_Res,
+    required this.responsesLocalStorageRepo_Req,
+  }) : super(HistoryBlocState_initial()) {
     ///
     /// RESPONSE BLOC EVENT - INIT
     ///
     on<HistoryBlocEvent_init>((event, emit) async {
       try {
-        final responseList = await responsesLocalStorageRepo.getAllResponse();
-        emit(HistoryBlocState_loaded(responses: responseList));
+        final responseList = await responsesLocalStorageRepo_Res
+            .getAllResponse();
+
+        final requestList = await responsesLocalStorageRepo_Req.getAllRequest();
+
+        emit(HistoryBlocState_loaded(responses: responseList , requests: requestList));
       } catch (e) {
         emit(HistoryBlocState_error());
       }
@@ -104,7 +126,7 @@ class HistoryBloc extends Bloc<HistoryBlocEvent, HistoryBlocState> {
 
         logger.i('SAVE RESPONSE : BODY ${event.response.data.toString()}');
 
-        await responsesLocalStorageRepo.insertData(response: responseModel);
+        await responsesLocalStorageRepo_Res.insertData(response: responseModel);
       } catch (e) {
         emit(HistoryBlocState_error());
       } finally {
@@ -112,9 +134,45 @@ class HistoryBloc extends Bloc<HistoryBlocEvent, HistoryBlocState> {
       }
     });
 
-    on<ResponsesBlocEvent_delete_response>((event, emit) async {
+    ///
+    /// RESPONSE BLOC EVENT - DELETE RESPONSE
+    ///
+
+    on<HistoryBlocEvent_delete_response>((event, emit) async {
       try {
-        await responsesLocalStorageRepo.deleteData(response: event.response);
+        await responsesLocalStorageRepo_Res.deleteData(
+          response: event.response,
+        );
+      } catch (e) {
+        emit(HistoryBlocState_error());
+      } finally {
+        add(HistoryBlocEvent_init());
+      }
+    });
+
+    ///
+    /// RESPONSE BLOC EVENT - SAVE REQUEST
+    ///
+    on<HistoryBlocEvent_save_request>((event, emit) async {
+      try {
+        await responsesLocalStorageRepo_Req.insertData(
+          request: event.requestModel,
+        );
+      } catch (e) {
+        emit(HistoryBlocState_error());
+      } finally {
+        add(HistoryBlocEvent_init());
+      }
+    });
+
+    ///
+    /// RESPONSE BLOC EVENT - DELETE REQUEST
+    ///
+    on<HistoryBlocEvent_delete_request>((event, emit) async {
+      try {
+        await responsesLocalStorageRepo_Req.deleteData(
+          request: event.requestModel,
+        );
       } catch (e) {
         emit(HistoryBlocState_error());
       } finally {

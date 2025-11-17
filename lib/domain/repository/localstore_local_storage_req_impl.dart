@@ -7,7 +7,7 @@ import 'package:api_client/data/repository/local_storage_repository_res.dart';
 import 'package:api_client/main.dart';
 import 'package:localstore/localstore.dart';
 
-class LocalstoreLocalStorageImpl_response implements LocalStorageRepositoryReq {
+class LocalstoreLocalStorageImpl_request implements LocalStorageRepositoryReq {
   final db = Localstore.instance.collection('Requests');
 
   @override
@@ -20,7 +20,7 @@ class LocalstoreLocalStorageImpl_response implements LocalStorageRepositoryReq {
   }
 
   @override
-  Future<List<RequestModel>> getAllResponse() async {
+  Future<List<RequestModel>> getAllRequest() async {
     try {
       final items = await db.get();
 

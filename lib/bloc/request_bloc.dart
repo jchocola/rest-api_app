@@ -18,10 +18,10 @@ class RequestBlocEvent_make_request extends RequestBlocEvent {
   RequestBlocEvent_make_request({required this.requestModel});
 }
 
-class RequestBlocEvent_save_request extends RequestBlocEvent {
-  final RequestModel requestModel;
-  RequestBlocEvent_save_request({required this.requestModel});
-}
+// class RequestBlocEvent_save_request extends RequestBlocEvent {
+//   final RequestModel requestModel;
+//   RequestBlocEvent_save_request({required this.requestModel});
+// }
 
 ///
 /// REQUEST BLOC STATE
@@ -123,11 +123,11 @@ class RequestBloc extends Bloc<RequestBlocEvent, RequestBlocState> {
       }
     });
 
-    ///
-    /// REQUEST BLOC EVENT SAVE REQUEST
-    ///
-    on<RequestBlocEvent_save_request>((event, emit) {
+    // ///
+    // /// REQUEST BLOC EVENT SAVE REQUEST
+    // ///
+    // on<RequestBlocEvent_save_request>((event, emit) {
       
-    });
+    // });
   }
 }

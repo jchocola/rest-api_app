@@ -1,5 +1,6 @@
 import 'package:api_client/bloc/history_bloc.dart';
 import 'package:api_client/core/icons/app_icon.dart';
+import 'package:api_client/data/model/request_model.dart';
 import 'package:api_client/data/model/response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,11 +8,9 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class HistoryRequestCard extends StatelessWidget {
-  const HistoryRequestCard({
-    super.key,
-    this.onTap,
-  });
+  const HistoryRequestCard({super.key, this.onTap, required this.requestModel});
   final void Function()? onTap;
+  final RequestModel requestModel;
   @override
   Widget build(BuildContext context) {
     return Slidable(
@@ -37,7 +36,11 @@ class HistoryRequestCard extends StatelessWidget {
             label: 'Re-use',
           ),
           SlidableAction(
-            onPressed: (context) {},
+            onPressed: (context) {
+              context.read<HistoryBloc>().add(
+                HistoryBlocEvent_delete_request(requestModel: requestModel),
+              );
+            },
             //backgroundColor: Color(0xFF0392CF),
             // foregroundColor: Colors.white,
             icon: AppIcons.deleteIcon,
@@ -49,9 +52,11 @@ class HistoryRequestCard extends StatelessWidget {
         onTap: onTap,
         child: ShadCard(
           width: double.infinity,
-          title: Text('https://coin.com', maxLines: 2, ),
-          description: Text('6 days ago'),
-          trailing: ShadBadge.secondary(child: const Text('GET')),
+          title: Text(requestModel.url, maxLines: 2),
+          description: Text(requestModel.createdAt.toString().substring(0, 16)),
+          trailing: ShadBadge.secondary(
+            child: Text(requestModel.httpMethod.name),
+          ),
         ),
       ),
     );

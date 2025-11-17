@@ -1,16 +1,15 @@
 import 'package:api_client/data/repository/http_service_repository.dart';
+import 'package:api_client/data/repository/local_storage_repository_req.dart';
 import 'package:api_client/data/repository/local_storage_repository_res.dart';
 import 'package:api_client/data/repository/secure_storage_repository.dart';
 import 'package:api_client/domain/repository/dio_http_service_repo_impl.dart';
+import 'package:api_client/domain/repository/localstore_local_storage_req_impl.dart';
 import 'package:api_client/domain/repository/localstore_local_storage_res_impl.dart';
-import 'package:api_client/domain/repository/object_box_local_storage_impl.dart';
 import 'package:api_client/domain/repository/secure_storage_repo_impl.dart';
 
 import 'package:api_client/main.dart';
 // import 'package:api_client/objectbox.g.dart';
 import 'package:get_it/get_it.dart';
-import 'package:objectbox/objectbox.dart';
-import 'package:path_provider/path_provider.dart';
 
 final getIt = GetIt.instance;
 
@@ -33,6 +32,10 @@ void configureDependencies() async {
 
   getIt.registerLazySingleton<LocalStorageRepositoryRes>(
     () => LocalstoreLocalStorageImpl_response(),
+  ); //local storage for save response
+
+    getIt.registerLazySingleton<LocalStorageRepositoryReq>(
+    () => LocalstoreLocalStorageImpl_request(),
   ); //local storage for save response
 
   logger.i('Configured dependencies');
