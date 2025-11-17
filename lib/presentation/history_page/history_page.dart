@@ -1,6 +1,9 @@
+import 'package:api_client/bloc/request_bloc.dart';
+import 'package:api_client/bloc/request_page_bloc.dart';
 import 'package:api_client/bloc/response_page_bloc.dart';
 import 'package:api_client/bloc/history_bloc.dart';
 import 'package:api_client/core/constant/app_constant.dart';
+import 'package:api_client/presentation/request_info_page/request_info_page.dart';
 import 'package:api_client/presentation/response_info_page/response_info_page.dart';
 import 'package:api_client/widgets/empty_widget.dart';
 import 'package:api_client/widgets/history_request_card.dart';
@@ -100,7 +103,24 @@ class _HistoryPageState extends State<HistoryPage> {
                 spacing: AppConstant.appPadding,
                 children: List.generate(
                   state.requests.length,
-                  (index) => HistoryRequestCard(requestModel: state.requests[index],),
+                  (index) => HistoryRequestCard(
+                    requestModel: state.requests[index],
+                    onTap: () {
+                      ///
+                      /// SET A SELECTED REQUEST MODEL
+                      ///
+                      context.read<RequestPageBloc>().add(
+                        RequestPageBlocEvent_set_request(
+                          requestModel: state.requests[index],
+                        ),
+                      );
+
+                      ///
+                      /// GO TO REQUEST INFO
+                      ///
+                      context.push('/request_info');
+                    },
+                  ),
                 ),
               ),
             );

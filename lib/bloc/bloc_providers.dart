@@ -1,6 +1,7 @@
 import 'package:api_client/bloc/home_bloc.dart';
 import 'package:api_client/bloc/key_bloc.dart';
 import 'package:api_client/bloc/request_bloc.dart';
+import 'package:api_client/bloc/request_page_bloc.dart';
 import 'package:api_client/bloc/response_page_bloc.dart';
 import 'package:api_client/bloc/history_bloc.dart';
 import 'package:api_client/core/di/di.dart';
@@ -33,6 +34,8 @@ getProviders(BuildContext context) {
     BlocProvider(
       create: (context) => ResponsePageBloc()..add(ResponsePageEvent_init()),
     ),
+
+    BlocProvider(create: (context) => RequestPageBloc(),),
 
     BlocProvider(create: (context) => HomeBloc()..add(HomeBlocEvent_Init())),
 
