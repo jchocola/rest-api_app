@@ -1,4 +1,5 @@
 import 'package:api_client/bloc/history_bloc.dart';
+import 'package:api_client/bloc/request_bloc.dart';
 import 'package:api_client/core/icons/app_icon.dart';
 import 'package:api_client/data/model/request_model.dart';
 import 'package:api_client/data/model/response_model.dart';
@@ -20,7 +21,11 @@ class HistoryRequestCard extends StatelessWidget {
           SlidableAction(
             // An action can be bigger than the others.
             // flex: 2,
-            onPressed: (context) {},
+            onPressed: (context) {
+              context.read<RequestBloc>().add(
+                RequestBlocEvent_make_request(requestModel: requestModel),
+              );
+            },
             // backgroundColor: Color(0xFF7BC043),
             // foregroundColor: Colors.white,
             icon: AppIcons.callIcon,
