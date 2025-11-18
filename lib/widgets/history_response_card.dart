@@ -1,4 +1,5 @@
 import 'package:api_client/bloc/history_bloc.dart';
+import 'package:api_client/core/constant/app_constant.dart';
 import 'package:api_client/core/icons/app_icon.dart';
 import 'package:api_client/data/model/response_model.dart';
 import 'package:flutter/material.dart';
@@ -55,7 +56,7 @@ class HistoryResponseCard extends StatelessWidget {
         onTap: onTap,
         child: ShadCard(
           width: double.infinity,
-          title: Text(responseModel.endpointUrl, maxLines: 2),
+          title: Text(responseModel.endpointUrl, maxLines: 2 , style: AppConstant.titleCardStyle,),
           description: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

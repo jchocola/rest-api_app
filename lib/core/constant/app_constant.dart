@@ -1,5 +1,7 @@
 // ignore_for_file: constant_identifier_names
 
+import 'package:flutter/cupertino.dart';
+
 class AppConstant {
   static const double drawerWidthFactor = 0.75;
 
@@ -32,6 +34,7 @@ class AppConstant {
   static const String tab_cookies = 'cookies';
   static const String tab_request_params = 'request_params';
 
+  static const String tab_requests = 'requests';
 
-    static const String tab_requests = 'requests';
+  static const titleCardStyle = TextStyle(fontSize: 16);
 }

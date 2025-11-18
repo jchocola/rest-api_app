@@ -1,6 +1,7 @@
 import 'package:api_client/bloc/history_bloc.dart';
 import 'package:api_client/bloc/home_bloc.dart';
 import 'package:api_client/bloc/request_bloc.dart';
+import 'package:api_client/core/constant/app_constant.dart';
 import 'package:api_client/core/icons/app_icon.dart';
 import 'package:api_client/data/model/request_model.dart';
 import 'package:api_client/data/model/response_model.dart';
@@ -67,7 +68,7 @@ class HistoryRequestCard extends StatelessWidget {
         onTap: onTap,
         child: ShadCard(
           width: double.infinity,
-          title: Text(requestModel.url, maxLines: 2),
+          title: Text(requestModel.url, maxLines: 2 , style: AppConstant.titleCardStyle),
           description: Text(requestModel.createdAt.toString().substring(0, 16)),
           trailing: ShadBadge.secondary(
             child: Text(requestModel.httpMethod.name),
