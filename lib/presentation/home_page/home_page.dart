@@ -391,44 +391,46 @@ class _HomePageState extends State<HomePage> {
 
                     builder: (context, state) {
                       if (state is RequestBlocState_Initial) {
-                        return ShadButton(
-                          child: const Text('Send Request'),
-                          onPressed: () {
-                            /// get full path request
-                            final requestFullPath =
-                                homeBlocState.endpoint +
-                                homeBlocState.endpointMethod;
-
-                            /// generate request model
-                            final RequestModel request = RequestModel(
-                              id: Uuid().v4().substring(0, 8),
-                              queryParameters: parameterListFormatter(
-                                paramsList: homeBlocState.queryParameters,
-                              ),
-                              httpMethod: homeBlocState.currentMethod,
-                              url: requestFullPath,
-                              createdAt: DateTime.now(),
-                              updatedAt: DateTime.now(),
-                              body: homeBlocState.bodyContent,
-                              username: homeBlocState.username,
-                              password: homeBlocState.password,
-                              bearerToken: homeBlocState.bearerToken,
-                              bearerTokenPrefix:
-                                  homeBlocState.bearerTokenPrefix,
-                              oauthToken: homeBlocState.oauth2AccessToken,
-                              oauthTokenPrefix: homeBlocState.oauth2TokenPrefix,
-                              headers: parameterListFormatter(
-                                paramsList: homeBlocState.headerParameters,
-                              ),
-                            );
-
-                            /// send request model to request bloc
-                            context.read<RequestBloc>().add(
-                              RequestBlocEvent_make_request(
-                                requestModel: request,
-                              ),
-                            );
-                          },
+                        return SafeArea(
+                          child: ShadButton(
+                            child: const Text('Send Request'),
+                            onPressed: () {
+                              /// get full path request
+                              final requestFullPath =
+                                  homeBlocState.endpoint +
+                                  homeBlocState.endpointMethod;
+                          
+                              /// generate request model
+                              final RequestModel request = RequestModel(
+                                id: Uuid().v4().substring(0, 8),
+                                queryParameters: parameterListFormatter(
+                                  paramsList: homeBlocState.queryParameters,
+                                ),
+                                httpMethod: homeBlocState.currentMethod,
+                                url: requestFullPath,
+                                createdAt: DateTime.now(),
+                                updatedAt: DateTime.now(),
+                                body: homeBlocState.bodyContent,
+                                username: homeBlocState.username,
+                                password: homeBlocState.password,
+                                bearerToken: homeBlocState.bearerToken,
+                                bearerTokenPrefix:
+                                    homeBlocState.bearerTokenPrefix,
+                                oauthToken: homeBlocState.oauth2AccessToken,
+                                oauthTokenPrefix: homeBlocState.oauth2TokenPrefix,
+                                headers: parameterListFormatter(
+                                  paramsList: homeBlocState.headerParameters,
+                                ),
+                              );
+                          
+                              /// send request model to request bloc
+                              context.read<RequestBloc>().add(
+                                RequestBlocEvent_make_request(
+                                  requestModel: request,
+                                ),
+                              );
+                            },
+                          ),
                         );
                       } else {
                         return CircularProgressIndicator();
