@@ -39,10 +39,19 @@ class AppConstant {
   static const titleCardStyle = TextStyle(fontSize: 16);
 
   static const String shareAppInfo = """
-  check out my website https://example.com
+  Hey! Check out API Client - it's revolutionized how I test APIs! 🌟
+
+Why I love it:
+✅ Test APIs anywhere, anytime
+✅ All auth types covered
+✅ Clean response formatting
+✅ My data stays secure
+✅ Works without internet
+
+Game-changer for developers! Try it 👇
 """;
 
-  static const String thanksForSharing = 'Thank you for sharing my website!';
+  static const String thanksForSharing = 'Thank you for sharing our application!';
 
   static const String rateUs =
       'https://play.google.com/store/apps/dev?id=6563729752241674835';
