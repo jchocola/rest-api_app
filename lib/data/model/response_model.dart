@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:api_client/core/enum/http_method.dart';
 import 'package:api_client/data/model/parameter_model.dart';
-import 'package:objectbox/objectbox.dart';
 
 //@Entity()
 class ResponseModel {
