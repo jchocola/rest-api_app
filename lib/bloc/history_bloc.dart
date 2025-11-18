@@ -73,6 +73,11 @@ class HistoryBlocState_loaded extends HistoryBlocState {
 
 class HistoryBlocState_error extends HistoryBlocState {}
 
+class HistoryBlocState_success extends HistoryBlocState {
+  final String success;
+  HistoryBlocState_success({required this.success});
+}
+
 ///
 /// RESPONSES BLOC
 ///
@@ -95,7 +100,12 @@ class HistoryBloc extends Bloc<HistoryBlocEvent, HistoryBlocState> {
 
         final requestList = await responsesLocalStorageRepo_Req.getAllRequest();
 
-        emit(HistoryBlocState_loaded(responses: responseList , requests: requestList));
+        emit(
+          HistoryBlocState_loaded(
+            responses: responseList,
+            requests: requestList,
+          ),
+        );
       } catch (e) {
         emit(HistoryBlocState_error());
       }
@@ -140,9 +150,11 @@ class HistoryBloc extends Bloc<HistoryBlocEvent, HistoryBlocState> {
 
     on<HistoryBlocEvent_delete_response>((event, emit) async {
       try {
-        await responsesLocalStorageRepo_Res.deleteData(
-          response: event.response,
-        );
+        await responsesLocalStorageRepo_Res
+            .deleteData(response: event.response)
+            .then((value) {
+              emit(HistoryBlocState_success(success: 'Response deleted'));
+            });
       } catch (e) {
         emit(HistoryBlocState_error());
       } finally {
@@ -170,9 +182,11 @@ class HistoryBloc extends Bloc<HistoryBlocEvent, HistoryBlocState> {
     ///
     on<HistoryBlocEvent_delete_request>((event, emit) async {
       try {
-        await responsesLocalStorageRepo_Req.deleteData(
-          request: event.requestModel,
-        );
+        await responsesLocalStorageRepo_Req
+            .deleteData(request: event.requestModel)
+            .then((value) {
+              emit(HistoryBlocState_success(success: 'Request deleted'));
+            });
       } catch (e) {
         emit(HistoryBlocState_error());
       } finally {

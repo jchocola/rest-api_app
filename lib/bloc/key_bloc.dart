@@ -125,7 +125,7 @@ class KeyBloc extends Bloc<KeyBlocEvent, KeyBlocState> {
 
         // save new key
         await secureRepository.deleteAllKeys().then((value) {
-          emit(KeyBlocSuccess(title: 'Deleted all  keys')); 
+          emit(KeyBlocSuccess(title: 'Deleted all keys')); 
         });
 
         // reload key list

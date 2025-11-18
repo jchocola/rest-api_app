@@ -5,6 +5,7 @@ import 'package:api_client/core/constant/app_constant.dart';
 import 'package:api_client/core/icons/app_icon.dart';
 import 'package:api_client/data/model/request_model.dart';
 import 'package:api_client/data/model/response_model.dart';
+import 'package:elegant_notification/elegant_notification.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -51,16 +52,23 @@ class HistoryRequestCard extends StatelessWidget {
             icon: AppIcons.reuseIcon,
             label: 'Re-use',
           ),
-          SlidableAction(
-            onPressed: (context) {
-              context.read<HistoryBloc>().add(
-                HistoryBlocEvent_delete_request(requestModel: requestModel),
-              );
+          BlocListener<HistoryBloc, HistoryBlocState>(
+            listener: (context, state) {
+              if (state is HistoryBlocState_success) {
+                ElegantNotification.success(description: Text(state.success)).show(context);
+              }
             },
-            //backgroundColor: Color(0xFF0392CF),
-            // foregroundColor: Colors.white,
-            icon: AppIcons.deleteIcon,
-            label: 'Delete',
+            child: SlidableAction(
+              onPressed: (context) {
+                context.read<HistoryBloc>().add(
+                  HistoryBlocEvent_delete_request(requestModel: requestModel),
+                );
+              },
+              //backgroundColor: Color(0xFF0392CF),
+              // foregroundColor: Colors.white,
+              icon: AppIcons.deleteIcon,
+              label: 'Delete',
+            ),
           ),
         ],
       ),
@@ -68,7 +76,11 @@ class HistoryRequestCard extends StatelessWidget {
         onTap: onTap,
         child: ShadCard(
           width: double.infinity,
-          title: Text(requestModel.url, maxLines: 2 , style: AppConstant.titleCardStyle),
+          title: Text(
+            requestModel.url,
+            maxLines: 2,
+            style: AppConstant.titleCardStyle,
+          ),
           description: Text(requestModel.createdAt.toString().substring(0, 16)),
           trailing: ShadBadge.secondary(
             child: Text(requestModel.httpMethod.name),
