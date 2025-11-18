@@ -1,4 +1,5 @@
 import 'package:api_client/bloc/key_bloc.dart';
+import 'package:api_client/core/constant/app_constant.dart';
 import 'package:api_client/core/icons/app_icon.dart';
 import 'package:api_client/data/model/key_model.dart';
 import 'package:elegant_notification/elegant_notification.dart';
@@ -52,10 +53,10 @@ class KeyCard extends StatelessWidget {
       ),
       child: ShadCard(
         width: double.infinity,
-        title: Text(keyModel.name , maxLines: 1,),
+        title: Text(keyModel.name , maxLines: 1, style: AppConstant.titleCardStyle,),
         trailing: ShadButton.ghost(child: Icon(AppIcons.copyIcon), onPressed: _copyTapped,),
 
-        child: Text(keyModel.value, maxLines: 2, overflow: TextOverflow.fade,),
+        child: Text(keyModel.value, maxLines: 2, overflow: TextOverflow.fade, ),
       ),
     );
   }

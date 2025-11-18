@@ -1,3 +1,4 @@
+import 'package:api_client/core/constant/app_constant.dart';
 import 'package:flutter/material.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -10,10 +11,10 @@ class AboutUsPage extends StatelessWidget {
       title: Text('About us'),
       child: Column(
         children: [
-          _info(title: 'Application', value: 'REST API Client'),
-          _info(title: 'Developer', value: 'Nguen T.B'),
-          _info(title: 'Email', value: 'email@.com'),
-          _info(title: 'Version', value: '1.2.3'),
+          _info(title: 'Application', value: AppConstant.appName),
+          _info(title: 'Developer', value: AppConstant.developerName),
+          _info(title: 'Email', value: AppConstant.developerEmail),
+          _info(title: 'Version', value: AppConstant.appVersion),
         ],
       ),
     );

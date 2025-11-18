@@ -45,7 +45,7 @@ class _CreatingKeyPageState extends State<CreatingKeyPage> {
       child: Column(
         spacing: AppConstant.appPadding,
         children: [
-          Text('Add New Key'),
+          Text('Add New Key', style: TextStyle(fontSize: 20),),
           ShadInput(
             inputFormatters: [
               KeyInputFormatter(),

@@ -4,6 +4,7 @@ import 'package:api_client/main.dart';
 import 'package:api_client/presentation/about_us_page/about_us_page.dart';
 import 'package:api_client/presentation/faq_page/faq_page.dart';
 import 'package:api_client/presentation/feed_back_page/feedback_page.dart';
+import 'package:elegant_notification/elegant_notification.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -15,31 +16,15 @@ class DrawerPage extends StatelessWidget {
 
   final ShadSheetSide side;
 
-  void _onShareAppTapped() async {
-    try {
-      final result = await SharePlus.instance.share(
-        ShareParams(text: 'check out my website https://example.com'),
-      );
-
-      if (result.status == ShareResultStatus.success) {
-        logger.i('Thank you for sharing my website!');
-      }
-    } catch (e) {
-      logger.e(e);
-    }
-  }
-
   Future<void> _rateUsTapped() async {
-    final _url =
-        'https://play.google.com/store/apps/dev?id=6563729752241674835';
+    final _url = AppConstant.rateUs;
     if (!await launchUrl(Uri.parse(_url))) {
       throw Exception('Could not launch $_url');
     }
   }
 
-   Future<void> _privacyPolicyTapped() async {
-    final _url =
-        'https://www.freeprivacypolicy.com/live/dabf278f-55e1-4341-a916-87c5a526b162';
+  Future<void> _privacyPolicyTapped() async {
+    final _url = AppConstant.privacyPolicy;
     if (!await launchUrl(Uri.parse(_url))) {
       throw Exception('Could not launch $_url');
     }
@@ -47,6 +32,22 @@ class DrawerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    void _onShareAppTapped() async {
+      try {
+        final result = await SharePlus.instance.share(
+          ShareParams(text: AppConstant.shareAppInfo),
+        );
+
+        if (result.status == ShareResultStatus.success) {
+          ElegantNotification.success(
+            description: Text(AppConstant.thanksForSharing),
+          ).show(context);
+        }
+      } catch (e) {
+        logger.e(e);
+      }
+    }
+
     final theme = ShadTheme.of(context);
     final size = MediaQuery.sizeOf(context);
     return SizedBox(
@@ -108,6 +109,14 @@ class DrawerPage extends StatelessWidget {
                     context: context,
                     builder: (context) => FeedbackPage(),
                   );
+                },
+              ),
+
+              ShadButton.ghost(
+                leading: Icon(AppIcons.aboutAppIcon),
+                child: Text('App Features'),
+                onPressed: () {
+                  context.push('/about_app');
                 },
               ),
 

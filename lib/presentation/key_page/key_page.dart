@@ -72,13 +72,13 @@ class _KeyPageState extends State<KeyPage> {
             if (state is KeyBlocError) {
               logger.e(state.eror);
               ElegantNotification.error(
-                title: Text("Update"),
+               // title: Text("Update"),
                 description: Text(state.eror),
               ).show(context);
             } else if (state is KeyBlocSuccess) {
               logger.t(state.title);
               ElegantNotification.success(
-                title: Text("Update"),
+              //  title: Text("Update"),
                 description: Text(state.title),
               ).show(context);
             }

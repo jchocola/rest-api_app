@@ -1,6 +1,7 @@
 import 'package:api_client/bloc/home_bloc.dart';
 import 'package:api_client/bloc/key_bloc.dart';
 import 'package:api_client/bloc/request_bloc.dart';
+import 'package:api_client/bloc/history_bloc.dart';
 import 'package:api_client/core/constant/app_constant.dart';
 import 'package:api_client/core/enum/http_method.dart';
 import 'package:api_client/core/icons/app_icon.dart';
@@ -137,12 +138,22 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         children: [
           SizedBox(height: AppConstant.appPadding / 2),
-          ShadInput(
-            controller: endpointController,
-            onChanged: (value) => context.read<HomeBloc>().add(
-              HomeBlocEvent_ChangeEndPointUrl(value: value),
-            ),
-            placeholder: Text('https://jsonplaceholder.typicode.com'),
+          BlocBuilder<HomeBloc, HomeBlocState>(
+            builder: (context, state) {
+              if (state is HomeBlocState_Loaded) {
+                endpointController.text = state.endpoint;
+                return ShadInput(
+                  controller: endpointController,
+                  onChanged: (value) => context.read<HomeBloc>().add(
+                    HomeBlocEvent_ChangeEndPointUrl(value: value),
+                  ),
+                  // initialValue: state.endpoint,
+                  placeholder: Text('https://jsonplaceholder.typicode.com'),
+                );
+              } else {
+                return CircularProgressIndicator();
+              }
+            },
           ),
           SizedBox(height: AppConstant.appPadding / 2),
           // methods and input fields will go here
@@ -189,13 +200,18 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(width: AppConstant.appPadding),
               Expanded(
                 flex: 3,
-                child: ShadInput(
-                  controller: endpointMethodController,
-                  onChanged: (value) => context.read<HomeBloc>().add(
-                    HomeBlocEvent_ChangeEndPointMethodUrl(value: value),
+                child: BlocBuilder<HomeBloc, HomeBlocState>(
+                  builder: (context, state) => ShadInput(
+                    //controller: endpointMethodController,
+                    onChanged: (value) => context.read<HomeBloc>().add(
+                      HomeBlocEvent_ChangeEndPointMethodUrl(value: value),
+                    ),
+                    initialValue: state is HomeBlocState_Loaded
+                        ? state.endpoint
+                        : '',
+                    placeholder: Text('/todos/1'),
+                    keyboardType: TextInputType.emailAddress,
                   ),
-                  placeholder: Text('/todos/1'),
-                  keyboardType: TextInputType.emailAddress,
                 ),
               ),
             ],
@@ -263,15 +279,85 @@ class _HomePageState extends State<HomePage> {
                           showProgressIndicator: false,
                           toastDuration: AppConstant.errorToastDuration,
                           title: Text('Check passed parameters again'),
-                          description: Text(state.error),
+                          action: ShadButton.secondary(
+                            child: Text('Save Request'),
+                          ),
+                          description: Text(state.error, maxLines: 20),
                           height: 500,
                         ).show(context);
                       } else if (state is RequestBlocState_Success) {
                         logger.i('GET RESPONSE');
-                          ElegantNotification.success(
-                            notificationMargin: AppConstant.appPadding,
+                        ElegantNotification.success(
+                          notificationMargin: AppConstant.appPadding,
                           displayCloseButton: true,
-                          action: ShadButton.secondary(child: Text('Save to more detail'),),
+                          action: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              ///
+                              /// SAVE RESPONSE BUTTON
+                              ///
+                              ShadButton.secondary(
+                                onPressed: () =>
+                                    context.read<HistoryBloc>().add(
+                                      HistoryBlocEvent_save_response(
+                                        responseTime: state.responseTime,
+                                        currentMethod:
+                                            homeBlocState.currentMethod,
+                                        params: parameterListFormatter2(
+                                          paramsList:
+                                              homeBlocState.queryParameters,
+                                        ),
+                                        response: state.response,
+                                      ),
+                                    ),
+                                padding: EdgeInsets.all(
+                                  AppConstant.appPadding / 2,
+                                ),
+                                child: Text('Save response'),
+                              ),
+
+                              ///
+                              /// SAVE REQUEST BUTTON
+                              ///
+                              ShadButton.secondary(
+                                onPressed: () {
+                                  ///
+                                  /// generate request model for passing to event
+                                  ///
+
+                                  final RequestModel request = RequestModel(
+                                    id: Uuid().v4().substring(0, 8),
+                                    httpMethod: homeBlocState.currentMethod,
+                                    url:
+                                        homeBlocState.endpoint +
+                                        homeBlocState.endpointMethod,
+                                    createdAt: DateTime.now(),
+                                    body: homeBlocState.bodyContent,
+                                    queryParameters: parameterListFormatter(
+                                      paramsList: homeBlocState.queryParameters,
+                                    ),
+                                    headers: parameterListFormatter(
+                                      paramsList:
+                                          homeBlocState.headerParameters,
+                                    ),
+                                  );
+
+                                  ///
+                                  /// make save request event
+                                  ///
+                                  context.read<HistoryBloc>().add(
+                                    HistoryBlocEvent_save_request(
+                                      requestModel: request,
+                                    ),
+                                  );
+                                },
+                                padding: EdgeInsets.all(
+                                  AppConstant.appPadding / 2,
+                                ),
+                                child: Text('Save Request'),
+                              ),
+                            ],
+                          ),
                           showProgressIndicator: true,
                           toastDuration: AppConstant.errorToastDuration,
                           title: Row(
@@ -279,13 +365,23 @@ class _HomePageState extends State<HomePage> {
                             children: [
                               Text(state.response.statusCode.toString()),
                               Text(state.response.statusMessage.toString()),
-                              Text(calculateTotalResponseSize(state.response).toString() + 'bytes')
+                              Text(
+                                calculateTotalResponseSize(
+                                      state.response,
+                                    ).toString() +
+                                    'bytes',
+                              ),
+
+                              Text('${state.responseTime} ms'),
                             ],
                           ),
                           description: SizedBox(
                             width: 500,
                             height: 500,
-                            child: InteractiveJsonPreview(data: state.response.data,)),
+                            child: InteractiveJsonPreview(
+                              data: state.response.data,
+                            ),
+                          ),
                           //description: Text(state.response.data.toString(), maxLines: 20,),
                           height: size.height * 0.8,
                           width: size.width * 0.8,
@@ -295,42 +391,46 @@ class _HomePageState extends State<HomePage> {
 
                     builder: (context, state) {
                       if (state is RequestBlocState_Initial) {
-                        return ShadButton(
-                          child: const Text('Send Request'),
-                          onPressed: () {
-
-                            /// get full path request
-                            final requestFullPath =
-                                homeBlocState.endpoint +
-                                homeBlocState.endpointMethod;
-
-                            /// generate request model
-                            final RequestModel request = RequestModel(
-                              id: Uuid().v4().substring(0, 8),
-                              queryParameters: parameterListFormatter(paramsList: homeBlocState.queryParameters),
-                              httpMethod: homeBlocState.currentMethod,
-                              url: requestFullPath,
-                              createdAt: DateTime.now(),
-                              updatedAt: DateTime.now(),
-                              body: homeBlocState.bodyContent,
-                              username: homeBlocState.username,
-                              password: homeBlocState.password,
-                              bearerToken: homeBlocState.bearerToken,
-                              bearerTokenPrefix: homeBlocState.bearerTokenPrefix,
-                              oauthToken: homeBlocState.oauth2AccessToken,
-                              oauthTokenPrefix: homeBlocState.oauth2TokenPrefix,
-                              headers: parameterListFormatter(paramsList: homeBlocState.headerParameters),
-
-                            );
-
-
-                            /// send request model to request bloc
-                            context.read<RequestBloc>().add(
-                              RequestBlocEvent_make_request(
-                                requestModel: request,
-                              ),
-                            );
-                          },
+                        return SafeArea(
+                          child: ShadButton(
+                            child: const Text('Send Request'),
+                            onPressed: () {
+                              /// get full path request
+                              final requestFullPath =
+                                  homeBlocState.endpoint +
+                                  homeBlocState.endpointMethod;
+                          
+                              /// generate request model
+                              final RequestModel request = RequestModel(
+                                id: Uuid().v4().substring(0, 8),
+                                queryParameters: parameterListFormatter(
+                                  paramsList: homeBlocState.queryParameters,
+                                ),
+                                httpMethod: homeBlocState.currentMethod,
+                                url: requestFullPath,
+                                createdAt: DateTime.now(),
+                                updatedAt: DateTime.now(),
+                                body: homeBlocState.bodyContent,
+                                username: homeBlocState.username,
+                                password: homeBlocState.password,
+                                bearerToken: homeBlocState.bearerToken,
+                                bearerTokenPrefix:
+                                    homeBlocState.bearerTokenPrefix,
+                                oauthToken: homeBlocState.oauth2AccessToken,
+                                oauthTokenPrefix: homeBlocState.oauth2TokenPrefix,
+                                headers: parameterListFormatter(
+                                  paramsList: homeBlocState.headerParameters,
+                                ),
+                              );
+                          
+                              /// send request model to request bloc
+                              context.read<RequestBloc>().add(
+                                RequestBlocEvent_make_request(
+                                  requestModel: request,
+                                ),
+                              );
+                            },
+                          ),
                         );
                       } else {
                         return CircularProgressIndicator();
