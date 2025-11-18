@@ -37,4 +37,23 @@ class AppConstant {
   static const String tab_requests = 'requests';
 
   static const titleCardStyle = TextStyle(fontSize: 16);
+
+  static const String shareAppInfo = """
+  check out my website https://example.com
+""";
+
+  static const String thanksForSharing = 'Thank you for sharing my website!';
+
+  static const String rateUs =
+      'https://play.google.com/store/apps/dev?id=6563729752241674835';
+
+  static const String privacyPolicy =
+      'https://www.freeprivacypolicy.com/live/dabf278f-55e1-4341-a916-87c5a526b162';
+
+  static const String developerName = 'Nguen T.B';
+  static const String developerEmail = 'bak_nguen@vk.com';
+
+  static const String appVersion = '1.0.0';
+
+  static const String appName = 'REST API Client';
 }
