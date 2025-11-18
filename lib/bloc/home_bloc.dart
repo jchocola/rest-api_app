@@ -1,6 +1,8 @@
 // ignore_for_file: dangling_library_doc_comments, camel_case_types
 import 'dart:math';
 
+import 'package:api_client/core/utils/parameter_list_formatter.dart';
+import 'package:api_client/data/model/request_model.dart';
 import 'package:api_client/data/repository/http_service_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -133,6 +135,11 @@ class HomeBlocEvent_change_body_index extends HomeBlocEvent {
 class HomeBLocEvent_change_body_content extends HomeBlocEvent {
   final String bodyContent;
   HomeBLocEvent_change_body_content({required this.bodyContent});
+}
+
+class HomeBlocEvent_set_reuse_request extends HomeBlocEvent {
+  final RequestModel request;
+  HomeBlocEvent_set_reuse_request({required this.request});
 }
 
 ///
@@ -578,6 +585,32 @@ class HomeBloc extends Bloc<HomeBlocEvent, HomeBlocState> {
       logger.i('Change body content : ${event.bodyContent}');
       if (currentState is HomeBlocState_Loaded) {
         emit(currentState.copyWith(bodyContent: event.bodyContent));
+      }
+    });
+
+    ///
+    /// HOME BLOC EVENT - SET REUSE REQUEST
+    ///
+    on<HomeBlocEvent_set_reuse_request>((event, emit) {
+      final currentState = state;
+      logger.i('Set reuse request content');
+
+      if (currentState is HomeBlocState_Loaded) {
+        add(HomeBlocEvent_ChangeEndPointUrl(value: event.request.url));
+
+        emit(
+          currentState.copyWith(
+           // endpoint: event.request.url,
+            bodyContent: event.request.body,
+            currentMethod: event.request.httpMethod,
+            queryParameters: parameterListFromMap(
+              parametersMap: event.request.queryParameters,
+            ),
+            headerParameters: parameterListFromMap(
+              parametersMap: event.request.headers,
+            ),
+          ),
+        );
       }
     });
   }

@@ -138,12 +138,22 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         children: [
           SizedBox(height: AppConstant.appPadding / 2),
-          ShadInput(
-            controller: endpointController,
-            onChanged: (value) => context.read<HomeBloc>().add(
-              HomeBlocEvent_ChangeEndPointUrl(value: value),
-            ),
-            placeholder: Text('https://jsonplaceholder.typicode.com'),
+          BlocBuilder<HomeBloc, HomeBlocState>(
+            builder: (context, state) {
+              if (state is HomeBlocState_Loaded) {
+                endpointController.text = state.endpoint;
+                return ShadInput(
+                  controller: endpointController,
+                  onChanged: (value) => context.read<HomeBloc>().add(
+                    HomeBlocEvent_ChangeEndPointUrl(value: value),
+                  ),
+                  // initialValue: state.endpoint,
+                  placeholder: Text('https://jsonplaceholder.typicode.com'),
+                );
+              } else {
+                return CircularProgressIndicator();
+              }
+            },
           ),
           SizedBox(height: AppConstant.appPadding / 2),
           // methods and input fields will go here
@@ -190,13 +200,18 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(width: AppConstant.appPadding),
               Expanded(
                 flex: 3,
-                child: ShadInput(
-                  controller: endpointMethodController,
-                  onChanged: (value) => context.read<HomeBloc>().add(
-                    HomeBlocEvent_ChangeEndPointMethodUrl(value: value),
+                child: BlocBuilder<HomeBloc, HomeBlocState>(
+                  builder: (context, state) => ShadInput(
+                    //controller: endpointMethodController,
+                    onChanged: (value) => context.read<HomeBloc>().add(
+                      HomeBlocEvent_ChangeEndPointMethodUrl(value: value),
+                    ),
+                    initialValue: state is HomeBlocState_Loaded
+                        ? state.endpoint
+                        : '',
+                    placeholder: Text('/todos/1'),
+                    keyboardType: TextInputType.emailAddress,
                   ),
-                  placeholder: Text('/todos/1'),
-                  keyboardType: TextInputType.emailAddress,
                 ),
               ),
             ],
@@ -318,8 +333,13 @@ class _HomePageState extends State<HomePage> {
                                         homeBlocState.endpointMethod,
                                     createdAt: DateTime.now(),
                                     body: homeBlocState.bodyContent,
-                                    queryParameters: parameterListFormatter(paramsList: homeBlocState.queryParameters),
-                                    headers: parameterListFormatter(paramsList: homeBlocState.headerParameters),
+                                    queryParameters: parameterListFormatter(
+                                      paramsList: homeBlocState.queryParameters,
+                                    ),
+                                    headers: parameterListFormatter(
+                                      paramsList:
+                                          homeBlocState.headerParameters,
+                                    ),
                                   );
 
                                   ///
@@ -330,8 +350,6 @@ class _HomePageState extends State<HomePage> {
                                       requestModel: request,
                                     ),
                                   );
-
-                                  
                                 },
                                 padding: EdgeInsets.all(
                                   AppConstant.appPadding / 2,

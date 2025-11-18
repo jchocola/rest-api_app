@@ -47,3 +47,16 @@ String convertListParamsToString({required List<ParameterModel> listParams}) {
 
   return str;
 }
+
+
+List<ParameterModel> parameterListFromMap({
+  required Map<String, dynamic> parametersMap,
+}) {
+  return parametersMap.entries.map((entry) {
+    return ParameterModel(
+      parameter: entry.key,
+      value: entry.value?.toString() ?? '', // Convert dynamic to string
+      isSelected: true, // All parameters from map are considered selected
+    );
+  }).toList();
+}
