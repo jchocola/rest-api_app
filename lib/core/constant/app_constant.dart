@@ -48,7 +48,7 @@ class AppConstant {
       'https://play.google.com/store/apps/dev?id=6563729752241674835';
 
   static const String privacyPolicy =
-      'https://www.freeprivacypolicy.com/live/dabf278f-55e1-4341-a916-87c5a526b162';
+      'https://www.freeprivacypolicy.com/live/29bf2ae1-739e-4f32-86ba-46839f5ccd21';
 
   static const String developerName = 'Nguen T.B';
   static const String developerEmail = 'bak_nguen@vk.com';

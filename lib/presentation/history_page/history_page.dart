@@ -31,7 +31,7 @@ class _HistoryPageState extends State<HistoryPage> {
     final theme = ShadTheme.of(context);
     return ShadSheet(
       title: const Text('History'),
-      description: const Text("View your past API requests/responses here."),
+      description: const Text("View your saved API requests/responses here."),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 20),
         child: Column(
