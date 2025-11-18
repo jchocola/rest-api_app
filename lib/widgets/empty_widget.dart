@@ -1,5 +1,6 @@
 import 'package:api_client/core/constant/app_constant.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 
 class EmptyWidget extends StatelessWidget {
   const EmptyWidget({super.key});
@@ -12,11 +13,12 @@ class EmptyWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset(
-            AppConstant.emptyImageUrl,
-            // width: size.width ,
-            // height: size.width,
-          ),
+          Lottie.asset('assets/empty.json')
+          // Image.asset(
+          //   AppConstant.emptyImageUrl,
+          //   // width: size.width ,
+          //   // height: size.width,
+          // ),
         ],
       ),
     );
